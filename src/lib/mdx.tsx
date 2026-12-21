@@ -39,6 +39,7 @@ import { LearningPhaseRadar } from "@/components/mdx/learning-phase-radar";
 import { PhaseHeading } from "@/components/mdx/phase-heading";
 import { RefugioReplayPlayer } from "@/components/mdx/refugio-replay-player";
 import { RefugioScoreGraph } from "@/components/mdx/refugio-score-graph";
+import { ResearchFilmsWidget } from "@/components/mdx/research-films-widget";
 import {
   OllamaIntelligenceGraph,
   OllamaMultipliersGraph,
@@ -331,6 +332,7 @@ export function getMdxComponents(
     LearningPhaseRadar,
     RefugioReplayPlayer,
     RefugioScoreGraph,
+    ResearchFilmsWidget,
     OllamaMultipliersGraph,
     OllamaQuotaPctGraph,
     OllamaIntelligenceGraph,

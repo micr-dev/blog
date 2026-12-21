@@ -190,6 +190,18 @@ flowchart LR
     expect(html).toContain("Copy BibTeX");
     expect(html).toContain("@article{example");
   });
+
+  it("renders the research films archive widget", async () => {
+    const rendered = await renderMdx(`<ResearchFilmsWidget />`, defaultPostTheme);
+    const html = renderToStaticMarkup(createElement("div", null, rendered));
+
+    expect(html).toContain("Launch film v5");
+    expect(html).toContain("Play together");
+    expect(html).toContain("https://research-films.micr.dev/posters/micr-research-launch-1080p60-v5.webp");
+    expect(html).toContain("Vectorheart");
+    expect(html).not.toContain("Tests");
+    expect(html).not.toContain("<video");
+  });
 });
 
 describe("renderMermaidAscii", () => {

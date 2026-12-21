@@ -13,6 +13,7 @@ import {
   slugifyTag,
 } from "@/lib/posts";
 import { getRenderedPostContent } from "@/lib/rendered-post";
+import { getPostIcons } from "@/lib/favicon";
 import { siteConfig } from "@/lib/site-config";
 
 export const dynamicParams = false;
@@ -37,6 +38,7 @@ export async function generateMetadata({
   return {
     title: `${post.title} (Read)`,
     description: post.excerpt,
+    icons: getPostIcons(post.theme.colors),
     alternates: {
       canonical: `https://${siteConfig.domain}/read/${post.slug}`,
     },

@@ -667,6 +667,20 @@ textarea {
   box-shadow: 0 1px 4px rgb(14 14 14 / 0.22);
 }
 
+.post-theme-shell[data-post-slug="creative-slump-to-barcelona-villa"] :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-post-heading), Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.post-theme-shell[data-post-slug="creative-slump-to-barcelona-villa"] :focus-visible {
+  outline-color: var(--post-accent-secondary);
+}
+
+.post-theme-shell[data-post-slug="creative-slump-to-barcelona-villa"] .post-scroll::-webkit-scrollbar-thumb {
+  background: rgb(10 11 11 / 0.22);
+}
+
 .post-theme-shell :is(
   header,
   footer,

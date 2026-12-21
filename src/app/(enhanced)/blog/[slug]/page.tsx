@@ -7,6 +7,7 @@ import { PostProgressRail } from "@/components/post-progress-rail";
 import { PostShareButton } from "@/components/post-share-button";
 import { PostSignature } from "@/components/post-signature";
 import { PostShell } from "@/components/post-shell";
+import { getPostIcons } from "@/lib/favicon";
 import { siteConfig } from "@/lib/site-config";
 import {
   LEARNING_IS_A_SKILL_SLUG,
@@ -40,6 +41,7 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.excerpt,
+    icons: getPostIcons(post.theme.colors),
     alternates: {
       canonical: `https://blog.micr.dev/blog/${post.slug}`,
     },

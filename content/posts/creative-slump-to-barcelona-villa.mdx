@@ -1,0 +1,122 @@
+---
+title: "From creative slump to a day in a villa across the country"
+date: "2026-12-21"
+excerpt: "Talking about my creative process when making a launch video, and how this got me a free laptop and a day in a villa"
+tags:
+  - ai
+  - video
+  - competition
+  - personal
+published: true
+theme:
+  colors:
+    background: "#f9fafa"
+    body: "#222424"
+    heading: "#0a0b0b"
+    accent: "#540315"
+    accentSecondary: "#f4407a"
+    accentTertiary: "#0a0b0b"
+    muted: "#5c5d5d"
+    border: "#e3e3e2"
+    codeBackground: "#f1efed"
+    codeForeground: "#0a0b0b"
+  fonts:
+    heading:
+      family: "Newsreader"
+      source: "google"
+      value: "Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400"
+    body:
+      family: "Inter"
+      source: "google"
+      value: "Inter:wght@400;500;600;700"
+    mono:
+      family: "IBM Plex Mono"
+      source: "google"
+      value: "IBM+Plex+Mono:wght@400;500;600"
+---
+
+## Introduction
+
+2 weeks ago I was just scrolling through Twitter, as one does, when I received a peculiar notification: someone asked me for permission to use one of my trailers/launch videos in some sort of kit for a competition. *Interesting.*
+
+So I took a look at the profile of Adrian, the host of all of this, and a quick glance at the rules. It turns out the prize for said competition was a laptop, and to participate you just had to send one of your launch videos...? *Any* launch video. For someone like me, who has more ideas than tokens at my disposal, this is clearly a no-brainer.
+
+So I started working on the video. I put together this little reference page with my drafts, failed ideas, and iterations to make it easier to picture what I'm describing ([research-films.micr.dev](https://research-films.micr.dev)), and you can also browse them right below:
+
+<ResearchFilmsWidget />
+
+## From failed to nailed it
+
+The most complex part was definitely the creative process and choosing the theme. Usually, when you make a trailer or video focused on an app, you have design guidelines to follow (brand colors, vibe, style...), but since this was a video made for a <Term tip="A reusable package of instructions and resources that an AI agent loads for a specific type of task.">skill</Term>, I had **complete creative freedom**. *For better or worse, of course.*
+
+With that creative freedom, I wanted to be a little more experimental and ambitious than with past projects. I'd wanted to make a video in this style for a long time. I still don't know exactly what it's called, but one of the reference pages I used called it [Vectorheart](https://are.na/consumer-aesthetics-research-institute/vectorheart-jihg-te4-ow), so that's what I'll call it.
+
+My first idea was to make a fast-paced video with a bold, shifting color palette, fast cyber/techy music (<Term tip="A fast, chaotic electronic music genre built around heavily chopped drum loops.">breakcore</Term>, <Term tip="Drum and bass, a fast-tempo electronic music genre driven by breakbeats and deep basslines.">DnB</Term>, ambient), and lots of detail. I hoped that, with plenty of references and a detailed prompt, Opus 5.5 would be able to capture the style properly, or at least give me enough to iterate on. That wasn't the case. What it made was pretty sloppy, and it reminded me of the first trailers that came out when Opus 5.5 was launched (the ones that were like, "Opus, you have full freedom, make it as wow as you can").
+
+After that, I tried to be even more specific about what I wanted. The second result was better than the first, but I still didn't like it at all. For the third iteration, I changed strategies again, and this time it came out quite a bit better than the first two. But I still wasn't satisfied: the viewer couldn't tell what they were being told because of all the bloat on screen (which is part of the style). I tried iterating on it, but ended up deciding to switch threads entirely and start from scratch (draft `r9`).
+
+This time, I gave it a fixed palette, and I started by drafting a storyboard with image generation instead of code. I don't like doing this because it greatly limits the vision and the possibilities for subsequent iterations. Sure enough, the storyboard turned out well, but the iterations that followed were very PowerPoint-esque, largely because it couldn't connect the different scenes. I tried tracing the <Term tip="Scalable Vector Graphics, an image format built from geometric paths so it stays sharp at any size.">SVGs</Term> with [Unlimited-SVG](https://huggingface.co/baidu/Unlimited-SVG) to see if improving their animations might get it out of its slump. It helped somewhat, but I still wasn't happy with the result, so I decided to abandon that idea and go back to the drawing board.
+
+After discarding a lot of ideas, I finally landed on one I liked, something that could hook viewers and feel relatable: **how internet search has gotten more and more <Term tip="Degraded in quality over time as an online platform prioritizes profit and ads over user experience.">enshittified</Term> over the years**. This time, with the concept and narrative already formed in my head, I had a much clearer sense of where I wanted to go: a video showing the contrast between the modern web and the legacy web. It also let me scratch an itch I've had for a while to make or design something around [old websites](https://webdesignmuseum.org) (though in retrospect it didn't really scratch that itch lol).
+
+Unlike with the previous style, I decided to use a voiceover this time. The skill felt too complex to explain using only short 2–3-second bits of text. This also freed me from having to make sure everything could be understood through text alone, which gave me more creative freedom. After settling on a voice and generating it with [`elevenlabs-cli`](https://github.com/Microck/elevenlabs-cli), I added audio tags to make the delivery more expressive and appropriate to each moment (e.g., `[whispering, fearful]`). I also added the kinds of effects used on human voiceovers (<Term tip="Equalization: adjusting the balance of sound frequencies, such as bass, midrange, and treble.">EQ</Term>, <Term tip="An audio processor that caps volume peaks so sound does not exceed a set maximum level.">limiter</Term>, <Term tip="An audio processor that narrows the gap between loud and quiet parts of a recording to even out volume.">compressor</Term>, <Term tip="An audio filter that reduces harsh 's' and 'sh' sounds in recorded speech.">de-esser</Term>, etc.) and cut silences longer than 250 ms to keep the pacing tight. Aside from a couple of script revisions, **the voiceover barely changed from the first iteration to the final one**.
+
+I thought the first iteration was pretty bad... And even so, I was *much* happier with it than with the final version of the Vectorheart style. Setting aside the horrible RGB transitions that looked like they came straight out of a <Term tip="A consumer video-editing app known for drag-and-drop templates and built-in visual effects.">Filmora</Term> preset, of course. With a much clearer storyboard in my head, it was much easier to iterate and refine what I wanted to make.
+
+Little by little, I adjusted things:
+
+1. In the early iterations, the Y2K/modern contrast I'd originally been going for wasn't coming through enough, so I brought more Y2K into more scenes.
+2. To help reinforce that contrast, I wanted the soundtrack to reflect it too, so each scene has different instruments and pacing (the modern scenes are more low-key, while the Y2K ones are livelier). To do this, I pirated <Term tip="Ableton Live, a digital audio workstation used for composing, recording, and producing music.">Ableton</Term> on my Windows machine and gave my agent access to it with [`ableton-cli`](https://github.com/Microck/ableton-cli). Honestly, I think this is the weakest part of the video, but I haven't experimented enough yet to be satisfied.
+3. I added <Term tip="Sound effects: short recorded or synthesized audio clips added to animations or video.">SFX</Term> to the animations and objects, both from my personal closed-source library and by finding and downloading sounds from that era.
+4. I gradually fixed little details and polished things up. I won't go into detail, but on the [reference page](https://research-films.micr.dev) (or in the widget above), if you click "Play together," you can play all the versions at once and see how the little things change.
+
+In the end, I was pretty happy with the result, especially after going through a bit of a creative slump following the failure of my initial vision. So I decided to publish it, and shortly after sent it as my entry for the competition.
+
+[The video performed decently](https://x.com/JustMicrock/status/2129969068216103182), but would it be enough to earn me first place?
+
+...
+
+<TweetCard id="2132762592087028075" />
+
+Turns out it would not. I was the *winner of the losers*, **second place**. But hey, for something that I would've done either way, I'll take my silver medal.
+
+Though not only would I receive a silver medal: it turns out a few other people contributed and donated prizes to the competition apart from the original laptop! So the 1st place winner would deservedly choose from the two major prizes, and I would receive the one that he didn't choose. He picked a Samsung Fold S7, and I received the remaining one: **the laptop, an HP i7 16GB RAM** (which is what I would've chosen if I'd gotten 1st place, so I'm happy. I can finally run <Term tip="Continuous integration pipelines that automatically build and test code when changes are made.">CIs</Term>, tests, and <Term tip="Quality assurance checks that test software for bugs and usability issues before release.">QAs</Term> on a non-<Term tip="A 64-bit processor architecture used in phones, Apple Silicon Macs, and many modern laptops, distinct from traditional x86 PCs.">ARM64</Term> machine that isn't my main computer).
+
+Shortly after, I got a DM from Adrian, which I assumed would be to get my shipping address for the prize. But to my surprise, he instead asked if I was free that weekend, **invited me to a villa in Barcelona, and offered to cover my flights and accommodation**. I had no clue what I was gonna do there, but you gotta seize the opportunities that life throws at you, so I accepted.
+
+Later on, Adrian told me that he didn't announce this as a prize publicly because he felt like a ton of people would participate solely to win this, and he wanted to give it to people who had poured effort into it, despite not knowing that this would be one of the prizes.
+
+## 6 minutes from Messi's home
+
+<Media
+  src="/media/creative-slump-to-barcelona-villa/villa-iso.png"
+  alt="Isometric illustration of the Barcelona villa with palm trees, lawn, and pool"
+  className="mx-auto max-w-xl"
+/>
+
+Not only had I been invited, but the other winners had been too. And some extra people who had won other competitions or events that Adrian hosted.
+
+Turns out this villa was where the Humalike team was hosting their <Term tip="A company gathering or retreat held away from the usual workplace, often so remote teams can meet in person.">offsite</Term>, and they generously allowed Adrian to invite all of us to come and spend the day with them.
+
+After two buses, a flight, and a taxi, I arrived and greeted all of my podium peers and the Huma team (mostly consisting of <Term tip="People from Poland.">Poles</Term> and a few Spaniards). This meet also included getting a full-on professional camera pointed at my face within a few minutes of getting there, which definitely didn't help my nervousness.
+
+Though that nervousness didn't last long, to my surprise. Turns out everyone was extremely nice, which allowed me to ease into it much more easily. I recognized some of the people there after asking for their usernames directly, since I'm not good with names or faces.
+
+At one point I gave my phone to one of these people I didn't recognize, only for them to type their @ and find out I had them blocked (*sorry not sorry*). Extremely funny situation; I'll definitely remember that one.
+
+The day went by normally: we had pizza, some snacks, a few vodka shots (Polska™️), and I had a lot of great convos with tons of people. Somewhere in the middle of all of this, we were also asked to talk about one of our projects in front of the camera, in a video that we would later (optionally) upload to our own pages.
+
+I decided to talk about [Canonfig](https://canonfig.micr.dev), an AI config synchronizer (among many other features) that allows multiple <Term tip="Software clients or wrappers that run AI models and connect them to tools, prompts, and configuration.">harnesses</Term> and machines to use the same config seamlessly.
+
+<Media
+  src="/media/creative-slump-to-barcelona-villa/canonfig.png"
+  alt="Canonfig website showing multi-machine AI configuration sync across coding harnesses"
+/>
+
+I'm not sure if I will upload the video once ready, since I much prefer being faceless(n't, since a lot of people already know me IRL) on social media, but I'd also feel bad just throwing the opportunity out of the window, so we'll see.
+
+## Was it worth it?
+
+I met a lot of cool people, had a great experience, and spent the day with some top-tier talent and promising young builders from Spain (and Poland). This wouldn't have been possible without [Adrian](https://x.com/adrian_dev), the host; [David](https://x.com/davidserverr), the cameraman; [Pedro](https://x.com/pedropalvareez) & [Borja](https://x.com/borjitaea), judges for the competition; and, last but not least, the whole [Humalike](https://x.com/humalike) team ([Marti](https://x.com/marticarmona_), [Mateusz](https://x.com/mati_jacniacki), [Wojtek](https://x.com/wojtek_sobinski), [Ignacio](https://x.com/ignacioborrell_), [Maksymillian](https://x.com/maksbilskii), and [Michal](https://x.com/smerftv)).
+
+I also want to thank everyone else who was there and whom I had the pleasure of speaking with. Everyone was super nice and contributed to the experience being awesome. And special thanks to [Olaf](https://x.com/olafmeneses), who gave me a 3D-printed piece of this signature down below!
