@@ -1197,25 +1197,22 @@ textarea {
 /* Import react-tweet's base layout classes, then override colors below. */
 @import "react-tweet/theme.css";
 
-.tweet-card-theme {
-  /* react-tweet maps its own theme vars to the post theme vars so the card
-     inherits each post's colorway instead of forcing Twitter's palette. */
-  --tweet-bg: transparent;
-  --tweet-border: var(--post-border);
-  --tweet-text: var(--post-body);
-  --tweet-muted: var(--post-muted);
-  --tweet-hover-bg: color-mix(in srgb, var(--post-body) 6%, transparent);
-  --tweet-color-blue-secondary: var(--post-heading);
-  --tweet-color-blue-secondary-hover: var(--post-heading);
-}
-
-/* Card container: subtle surface using the post's border/background tokens */
+/* Container: map react-tweet's own variables to the active post's theme.
+   They must be set on .react-tweet-theme itself: react-tweet declares them
+   there, so values on a parent lose. It also switches to a dark palette with
+   the OS setting, so any color left unmapped can clash with a light post. */
 .tweet-card-theme .react-tweet-theme {
-  background: color-mix(in srgb, var(--post-body) 3%, transparent);
-  border: 1px solid var(--post-border);
+  --tweet-bg-color: color-mix(in srgb, var(--post-body) 3%, transparent);
+  --tweet-bg-color-hover: color-mix(in srgb, var(--post-body) 6%, transparent);
+  --tweet-quoted-bg-color-hover: color-mix(in srgb, var(--post-body) 3%, transparent);
+  --tweet-border: 1px solid var(--post-border);
+  --tweet-font-color: var(--post-body);
+  --tweet-font-color-secondary: var(--post-muted);
+  --tweet-color-blue-secondary: var(--post-heading);
+  --tweet-color-blue-secondary-hover: color-mix(in srgb, var(--post-heading) 10%, transparent);
+  --tweet-verified-blue-color: var(--tweet-color-blue-primary);
   border-radius: 0.75rem;
   padding: 0.75rem 1rem;
-  color: var(--post-body);
 }
 
 /* Author name + body text use the heading/body vars for strong contrast */
